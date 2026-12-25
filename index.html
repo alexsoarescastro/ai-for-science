@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AI for Science | Alex Soares Castro</title>
+<meta name="description" content="Alex Soares Castro studies how AI can help chemists connect measurements to published evidence, test hypotheses and evaluate scientific claims.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d43;--teal:#087e82;--sea:#006e72;--slate:#496074;--hair:#dae5e9;--orange:#d86423}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(100%,1480px);margin:auto;padding:clamp(24px,4vw,62px) 5%}
+header,.brand,.byline,.watch,.topbar,.lang{display:flex;align-items:center}
+header,.topbar{justify-content:space-between;gap:12px}
+.brand{font-size:clamp(24px,2.45vw,36px);letter-spacing:-.047em;gap:.34em;white-space:nowrap}
+.brand svg{width:1.26em;height:1.26em;flex-shrink:0}
+.brand span{color:var(--teal);font-weight:400}
+button,a{font:inherit;color:inherit;background:none;padding:0;text-decoration:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #e87638;outline-offset:5px}
+.read{font-weight:600;display:inline-flex;align-items:center;gap:.35em;color:var(--sea);font-size:clamp(14px,1.15vw,18px);border-bottom:1px solid #9ac7c7;padding:6px 0}
+.read:hover{color:var(--ink);border-color:var(--ink)}
+.read svg{width:1em;height:1em}
+.hero{display:grid;grid-template-columns:43% 53%;gap:4%;align-items:center;margin:clamp(44px,5.3vw,78px) 0}
+h1{font-size:min(4.04vw,60px);letter-spacing:-.056em;line-height:1.07;margin:0}
+em{color:var(--teal);font-style:normal}
+h1 em{display:block}
+p{margin:0;line-height:1.55;color:var(--slate)}
+.lead{font-size:clamp(16px,1.39vw,21px);margin:1.35em 0 1.7em;max-width:26em}
+.watch{width:max-content;gap:.84em;background:var(--sea);color:white;border-radius:50px;font-weight:600;font-size:clamp(15px,1.18vw,18px);padding:1em 1.5em;transition:background .2s}
+.watch small{font-size:.85em;font-weight:400;font-variant-numeric:tabular-nums;color:#e2ffff;border-left:1px solid #8cc7c9;padding-left:1.02em}
+.play{width:.77em;height:.86em;fill:currentColor}
+.watch:hover{background:var(--ink)}
+.byline{font-size:clamp(13px,1.04vw,16px);gap:.73em;flex-wrap:wrap;margin:2.05em 0 0;color:#506779}
+.byline b{color:#1a394f}
+.byline i{height:4px;width:4px;border-radius:100%;background:#e97836}
+figure{margin:0;position:relative}
+figure:before{content:"";position:absolute;inset:-7% -4%;background:linear-gradient(135deg,#f5fafb,#e1f3f0);border-radius:5% / 8%}
+.poster{position:relative;display:block;overflow:hidden;border-radius:11px;box-shadow:0 11px 26px #173d541f,0 1px 4px #16344712;aspect-ratio:16/9;background:white}
+.poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.playring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;color:#fff;background:var(--sea);width:clamp(50px,5.35vw,80px);aspect-ratio:1;border:4px solid #ffffffed;border-radius:50%;box-shadow:0 4px 28px #0a44443d;transition:background .2s}
+.playring .play{width:30%;height:36%;margin-left:6%}
+.poster:hover img{transform:scale(1.035)}
+.poster:hover .playring{background:var(--ink)}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);column-gap:5%;border-top:1px solid var(--hair);padding-top:clamp(24px,2.8vw,42px)}
+h2{font-size:clamp(17px,1.4vw,21px);line-height:1.23;letter-spacing:-.028em;display:flex;align-items:center;gap:.56em;margin:0 0 .68em}
+h2 svg{width:1.29em;height:1.29em;fill:none;stroke:var(--teal);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex-shrink:0}
+section:nth-child(2) svg{stroke:var(--orange)}
+.areas p{font-size:clamp(14px,1.12vw,17px)}
+dialog{width:min(96vw,1080px);max-width:96vw;max-height:95vh;padding:0;color:var(--ink);background:white;border:0;border-radius:15px;box-shadow:0 14px 80px #152e4160;overscroll-behavior:contain}
+dialog:not([open]){display:none}
+dialog::backdrop{background:rgba(11,36,53,.74)}
+body.active{overflow:hidden}
+.topbar{padding:13px 19px;font-size:16px;background:white;position:sticky;top:0;z-index:1}
+.close{display:flex;align-items:center;gap:.28em;color:var(--sea);font-weight:600;padding:.38em .2em;font-size:14px}
+.close span{font-weight:400;font-size:24px;line-height:.7}
+.original{margin-left:auto;font-size:14px;color:var(--sea);font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:5px 7px}
+@media(max-width:430px){#film .topbar{font-size:13px;gap:4px;padding:9px 12px}.original{font-size:12px}}
+video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(94vh - 70px);background:#061526;object-fit:contain}
+video::cue{background:rgba(2,12,21,.9);color:white;font-family:Arial,sans-serif}
+#text{width:min(94vw,810px);max-height:87vh}
+#text .topbar{padding:16px 5%;border-bottom:1px solid var(--hair)}
+.lang{gap:18px}
+.lang button{padding:.4em .12em;color:var(--slate);font-size:15px;border-bottom:2px solid transparent}
+.lang button[aria-pressed="true"]{border-color:var(--teal);color:var(--sea);font-weight:600}
+article{padding:24px 5% 20px}
+article h2{font-size:27px;margin-bottom:20px}
+article p{display:grid;grid-template-columns:54px 1fr;font-size:17px;gap:12px;margin:0 0 1.15em}
+article a{color:var(--sea);font-weight:600;font-variant-numeric:tabular-nums;text-decoration:underline;text-decoration-color:#bdd9dc;text-underline-offset:3px;align-self:start}
+@media(max-width:880px){
+main{padding:26px 6% 32px}
+.hero{grid-template-columns:1fr;gap:44px;margin:38px 0 46px}
+h1{font-size:clamp(26px,8.45vw,55px)}
+.lead{margin:19px 0 24px;max-width:37em;font-size:clamp(16px,2.52vw,19px)}
+.byline{margin-top:20px;font-size:clamp(12.5px,3.4vw,15px)}
+figure{margin:0 2%}
+.areas{grid-template-columns:1fr;gap:25px}h2{margin-bottom:7px;font-size:18px}
+.areas p{font-size:15px}
+.brand{font-size:clamp(20px,5.95vw,28px)}
+.read{font-size:clamp(12px,3.35vw,15px)}
+.read svg{width:.91em}
+}
+@media(max-width:365px){.brand{font-size:18px}.read{font-size:12px}.read svg{display:none}.byline{gap:.5em}.topbar{font-size:14px}.lang{gap:9px}.lang button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.poster img,.watch,.playring{transition:none}.poster:hover img{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 16 22 8l14 8v14l-14 8-14-8zM8 16l14 7v15m0-15 14-7" stroke="#47adc0"/>
+<path d="M22 23 36 16V6" stroke="#ee8042"/>
+<g fill="#fff" stroke="#078588"><circle cx="8" cy="16" r="4"/><circle cx="22" cy="38" r="3.8"/><circle cx="22" cy="8" r="3.4"/></g>
+<circle cx="36" cy="16" r="4.6" fill="#ff8742"/><circle cx="22" cy="23" r="4.6" fill="#078588"/>
+</svg>
+<div><strong>AI for</strong> <span>Science</span></div>
+</div>
+<button class="read" aria-haspopup="dialog" aria-controls="text">Read transcript <svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 16 16 2M6.5 2H16v9.5"/></svg></button>
+</header>
+<div class="hero">
+<div class="intro">
+<h1>How can AI guide <em>the next experiment?</em></h1>
+<p class="lead">I study how AI can help chemists connect lab measurements with published findings and turn unexpected results into testable hypotheses.</p>
+<a class="watch" data-play href="ai-for-science.mp4" aria-haspopup="dialog" aria-controls="film"><svg class="play" aria-hidden="true" viewBox="0 0 14 16"><path d="M1 1 13 8 1 15Z"/></svg>Watch the film <small>2:52</small></a>
+<p class="byline"><b>Alex Soares Castro</b><i aria-hidden="true"></i>Research interests</p>
+</div>
+<figure>
+<a class="poster" data-play href="ai-for-science.mp4" aria-haspopup="dialog" aria-controls="film" aria-label="Play AI for Science, a research film by Alex Soares Castro, 2 minutes 52 seconds">
+<img src="lattice.png" width="1536" height="1024" alt="">
+<span class="playring"><svg class="play" aria-hidden="true" viewBox="0 0 14 16"><path d="M1 1 13 8 1 15Z"/></svg></span>
+</a>
+</figure>
+</div>
+<div class="areas" role="group" aria-label="Research interests">
+<section><h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8M10 3v6L4 19a1.5 1.5 0 0 0 1.45 2h13.1A1.5 1.5 0 0 0 20 19L14 9V3M7.4 14h9.2M12 17.5h.1"/></svg>Intelligent chemical systems</h2><p>BioNarra Live is my prototype for comparing real-time measurements from bioelectrochemical cells with published data.</p></section>
+<section><h2><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M5 11h3l1.8-4 2.2 6 1.5-3h1.8"/></svg>AI for discovery</h2><p>I use AI to look for exceptions. When pH falls, why does the current drop in some cells but stay steady in others?</p></section>
+<section><h2><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="7.5" cy="8" r="3.25"/><path d="M1.75 21v-2.5a5.75 5.75 0 0 1 11.5 0V21M13.7 3h6.45a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H18l-3.5 2.5V13m.6-5h.1m3.1 0h.1"/></svg>Human–AI collaboration</h2><p>With MURUCUTU, I test whether virtual assistants can trace a claim to its source and preserve the uncertainty in the original text.</p></section>
+</div>
+</main>
+<dialog id="film" aria-label="AI for Science film">
+<div class="topbar"><strong>AI for Science</strong><a class="original" href="ai-for-science.mp4" target="_blank" rel="noopener">Open MP4 ↗</a><button class="close" data-close>Close <span aria-hidden="true">×</span></button></div>
+<video playsinline controls preload="none" aria-label="Research film in English with captions in English and Brazilian Portuguese" poster="lattice.png">
+<source src="ai-for-science.mp4" type="video/mp4">
+<track kind="captions" src="en.vtt" srclang="en" label="English">
+<track kind="subtitles" src="pt-BR.vtt" srclang="pt-BR" label="Português (Brasil)">
+<a href="ai-for-science.mp4">Open the video</a>
+</video>
+</dialog>
+<dialog id="text" aria-label="Film transcript">
+<div class="topbar">
+<div class="lang" role="group" aria-label="Transcript language">
+<button lang="en" aria-pressed="true">English</button><button lang="pt-BR" aria-pressed="false">Português (BR)</button>
+</div>
+<button class="close" data-close>Close <span aria-hidden="true">×</span></button>
+</div>
+<article lang="en"><h2>Film transcript</h2><p><a href="ai-for-science.mp4#t=0.57" data-play="0.57" aria-label="Play from 0:00" aria-haspopup="dialog">0:00</a><span>Imagine you’re watching the current in an electrochemical cell. For hours, it’s steady. Then, all of a sudden, it drops. Did something change inside the cell? Or is it the way we’re measuring it? How would you decide what to check first?</span></p>
+<p><a href="ai-for-science.mp4#t=17.86" data-play="17.86" aria-label="Play from 0:18" aria-haspopup="dialog">0:18</a><span>That’s the kind of question that drives my research in AI for science. I study how artificial intelligence can help chemists make sense of unexpected results. I’m especially interested in that moment when a surprising observation turns into a hypothesis we can test.</span></p>
+<p><a href="ai-for-science.mp4#t=36.77" data-play="36.77" aria-label="Play from 0:37" aria-haspopup="dialog">0:37</a><span>One place I start is with the instruments themselves. Take BioNarra Live, a prototype for bioelectrochemical systems. I’m exploring how to connect real-time measurements with findings from the scientific literature, while the experiment is still running.</span></p>
+<p><a href="ai-for-science.mp4#t=53.98" data-play="53.98" aria-label="Play from 0:54" aria-haspopup="dialog">0:54</a><span>Suppose the pH falls just before the current drops. An AI model could search earlier experiments for the same sequence of events. But what about the times the pH fell and the current stayed steady? Those exceptions might tell us which conditions really matter.</span></p>
+<p><a href="ai-for-science.mp4#t=73.83" data-play="73.83" aria-label="Play from 1:14" aria-haspopup="dialog">1:14</a><span>That’s what excites me about AI for discovery. A pattern gives us a lead. An exception gives us a reason to look more closely. We might ask whether the relationship depends on the electrode material, and design an experiment to find out.</span></p>
+<p><a href="ai-for-science.mp4#t=91.44" data-play="91.44" aria-label="Play from 1:31" aria-haspopup="dialog">1:31</a><span>There’s a similar challenge hidden in the language of a scientific paper. Imagine the authors write, “We found no evidence of an effect in these samples.” Now imagine an AI assistant summarizes that as, “There is no effect.” A few missing words have changed the scientific claim.</span></p>
+<p><a href="ai-for-science.mp4#t=111.31" data-play="111.31" aria-label="Play from 1:51" aria-haspopup="dialog">1:51</a><span>In my project MURUCUTU, I study this problem in forensic chemistry. Can a virtual research assistant trace its answer back to the original passage? And when it does, can it preserve the uncertainty in the text, and make clear which samples the finding applies to?</span></p>
+<p><a href="ai-for-science.mp4#t=129.33" data-play="129.33" aria-label="Play from 2:09" aria-haspopup="dialog">2:09</a><span>So let’s go back to that sudden drop in current. I’d want an assistant to show me comparable experiments, point out where they disagree, and tell me what the available evidence can’t explain. That leaves us with a much sharper question. What measurement would help us tell the explanations apart?</span></p>
+<p><a href="ai-for-science.mp4#t=149.58" data-play="149.58" aria-label="Play from 2:29" aria-haspopup="dialog">2:29</a><span>My goal is to build intelligent chemical systems that give researchers the evidence to make that choice. For me, that’s the promise of working alongside AI. We get to spend more time on the part of science I love most. Figuring out what to ask next.</span></p>
+</article>
+<article lang="pt-BR" hidden><h2>Transcrição do vídeo</h2><p><a href="ai-for-science.mp4#t=0.57" data-play="0.57" aria-label="Reproduzir a partir de 0:00" aria-haspopup="dialog">0:00</a><span>Imagine que você acompanha a corrente de uma célula eletroquímica. Por horas, ela se mantém estável. Então, de repente, ela cai. Algo mudou dentro da célula? Ou o problema está na forma de medir? Como você decidiria o que verificar primeiro?</span></p>
+<p><a href="ai-for-science.mp4#t=17.86" data-play="17.86" aria-label="Reproduzir a partir de 0:18" aria-haspopup="dialog">0:18</a><span>É esse tipo de pergunta que orienta minha pesquisa em IA para a ciência. Estudo como a inteligência artificial pode ajudar os químicos a interpretar resultados inesperados. Interessa-me especialmente o momento em que uma observação inesperada se torna uma hipótese que podemos testar.</span></p>
+<p><a href="ai-for-science.mp4#t=36.77" data-play="36.77" aria-label="Reproduzir a partir de 0:37" aria-haspopup="dialog">0:37</a><span>Um dos meus pontos de partida são os próprios instrumentos. Veja o BioNarra Live, um protótipo para sistemas bioeletroquímicos. Investigo como conectar medições em tempo real a resultados publicados na literatura científica, enquanto o experimento está em curso.</span></p>
+<p><a href="ai-for-science.mp4#t=53.98" data-play="53.98" aria-label="Reproduzir a partir de 0:54" aria-haspopup="dialog">0:54</a><span>Suponha que o pH diminua pouco antes da queda de corrente. Um modelo de IA poderia buscar, em experimentos anteriores, a mesma sequência de eventos. Mas e nos casos em que o pH diminuiu e a corrente permaneceu estável? Essas exceções podem indicar quais condições realmente importam.</span></p>
+<p><a href="ai-for-science.mp4#t=73.83" data-play="73.83" aria-label="Reproduzir a partir de 1:14" aria-haspopup="dialog">1:14</a><span>É isso que me fascina na IA aplicada à descoberta científica. Um padrão nos dá uma pista. Uma exceção nos dá um motivo para investigar mais a fundo. Podemos perguntar se essa relação depende do material do eletrodo e planejar um experimento para descobrir.</span></p>
+<p><a href="ai-for-science.mp4#t=91.44" data-play="91.44" aria-label="Reproduzir a partir de 1:31" aria-haspopup="dialog">1:31</a><span>Há um desafio semelhante na linguagem de um artigo científico. Imagine que os autores escrevam “Não encontramos evidência de um efeito nestas amostras.” Agora imagine que um assistente de IA resuma a frase assim. “Não há efeito.” A omissão de poucas palavras mudou o sentido da afirmação científica.</span></p>
+<p><a href="ai-for-science.mp4#t=111.31" data-play="111.31" aria-label="Reproduzir a partir de 1:51" aria-haspopup="dialog">1:51</a><span>No meu projeto MURUCUTU, estudo esse problema na química forense. Será que um assistente virtual de pesquisa consegue rastrear a resposta até o trecho original? E, ao fazer isso, consegue preservar a incerteza expressa no texto e indicar a quais amostras o resultado se aplica?</span></p>
+<p><a href="ai-for-science.mp4#t=129.33" data-play="129.33" aria-label="Reproduzir a partir de 2:09" aria-haspopup="dialog">2:09</a><span>Voltemos àquela queda repentina da corrente. Eu gostaria que um assistente mostrasse experimentos comparáveis, apontasse as divergências e indicasse o que as evidências disponíveis não conseguem explicar. Isso nos leva a uma pergunta mais precisa. Qual medição nos ajudaria a distinguir as possíveis explicações?</span></p>
+<p><a href="ai-for-science.mp4#t=149.58" data-play="149.58" aria-label="Reproduzir a partir de 2:29" aria-haspopup="dialog">2:29</a><span>Meu objetivo é desenvolver sistemas químicos inteligentes que ofereçam aos pesquisadores evidências para fazer essa escolha. Para mim, essa é a promessa de trabalhar em parceria com a IA. Podemos dedicar mais tempo à parte da ciência que mais me fascina. Descobrir qual será a próxima pergunta.</span></p>
+</article>
+
+</dialog>
+<script>
+(function(){
+ const film=document.getElementById('film'), transcript=document.getElementById('text'), video=document.querySelector('video');
+ const read=document.querySelector('.read');
+ const localTracks={"en": "WEBVTT\n\n00:00:00.800 --> 00:00:04.300\nImagine you’re watching the current\nin an electrochemical cell.\n\n00:00:04.420 --> 00:00:06.360\nFor hours, it’s steady.\n\n00:00:06.400 --> 00:00:08.610\nThen, all of a sudden, it drops.\n\n00:00:08.800 --> 00:00:11.020\nDid something change inside the cell?\n\n00:00:11.120 --> 00:00:13.730\nOr is it the way we’re measuring it?\n\n00:00:14.000 --> 00:00:16.980\nHow would you decide\nwhat to check first?\n\n00:00:18.090 --> 00:00:22.590\nThat’s the kind of question that drives\nmy research in AI for science.\n\n00:00:22.800 --> 00:00:26.650\nI study how artificial intelligence\ncan help chemists\n\n00:00:26.770 --> 00:00:29.510\nmake sense of unexpected results.\n\n00:00:29.720 --> 00:00:33.880\nI’m especially interested in that moment\nwhen a surprising observation\n\n00:00:33.980 --> 00:00:36.520\nturns into a hypothesis we can test.\n\n00:00:37.000 --> 00:00:40.900\nOne place I start\nis with the instruments themselves.\n\n00:00:41.220 --> 00:00:45.480\nTake BioNarra Live, a prototype\nfor bioelectrochemical systems.\n\n00:00:45.570 --> 00:00:48.490\nI’m exploring how to connect\nreal-time measurements\n\n00:00:48.540 --> 00:00:51.240\nwith findings\nfrom the scientific literature,\n\n00:00:51.400 --> 00:00:53.770\nwhile the experiment is still running.\n\n00:00:54.210 --> 00:00:58.010\nSuppose the pH falls\njust before the current drops.\n\n00:00:58.180 --> 00:01:01.340\nAn AI model could search\nearlier experiments\n\n00:01:01.450 --> 00:01:03.620\nfor the same sequence of events.\n\n00:01:03.760 --> 00:01:06.800\nBut what about the times the pH fell\n\n00:01:06.910 --> 00:01:08.920\nand the current stayed steady?\n\n00:01:09.000 --> 00:01:13.520\nThose exceptions might tell us\nwhich conditions really matter.\n\n00:01:14.060 --> 00:01:17.540\nThat’s what excites me\nabout AI for discovery.\n\n00:01:17.590 --> 00:01:19.590\nA pattern gives us a lead.\n\n00:01:19.730 --> 00:01:23.430\nAn exception gives us a reason\nto look more closely.\n\n00:01:23.600 --> 00:01:26.000\nWe might ask whether the relationship\n\n00:01:26.050 --> 00:01:28.460\ndepends on the electrode material,\n\n00:01:28.550 --> 00:01:31.260\nand design an experiment to find out.\n\n00:01:31.670 --> 00:01:33.200\nThere’s a similar challenge\n\n00:01:33.280 --> 00:01:36.340\nhidden in the language\nof a scientific paper.\n\n00:01:36.510 --> 00:01:38.270\nImagine the authors write,\n\n00:01:38.400 --> 00:01:41.990\n“We found no evidence of an effect\nin these samples.”\n\n00:01:42.060 --> 00:01:45.170\nNow imagine an AI assistant\nsummarizes that as,\n\n00:01:45.400 --> 00:01:46.980\n“There is no effect.”\n\n00:01:47.100 --> 00:01:51.230\nA few missing words\nhave changed the scientific claim.\n\n00:01:51.540 --> 00:01:54.020\nIn my project MURUCUTU,\n\n00:01:54.100 --> 00:01:56.490\nI study this problem in forensic chemistry.\n\n00:01:56.560 --> 00:01:59.090\nCan a virtual research assistant\n\n00:01:59.120 --> 00:02:02.130\ntrace its answer back\nto the original passage?\n\n00:02:02.320 --> 00:02:05.900\nAnd when it does, can it preserve\nthe uncertainty in the text,\n\n00:02:06.000 --> 00:02:09.080\nand make clear which samples\nthe finding applies to?\n\n00:02:09.560 --> 00:02:13.510\nSo let’s go back to that\nsudden drop in current.\n\n00:02:13.650 --> 00:02:16.820\nI’d want an assistant to show me\ncomparable experiments,\n\n00:02:17.030 --> 00:02:18.640\npoint out where they disagree,\n\n00:02:18.800 --> 00:02:22.560\nand tell me what the available\nevidence can’t explain.\n\n00:02:22.930 --> 00:02:25.810\nThat leaves us\nwith a much sharper question.\n\n00:02:25.980 --> 00:02:29.350\nWhat measurement would help us\ntell the explanations apart?\n\n00:02:29.810 --> 00:02:32.860\nMy goal is to build\nintelligent chemical systems\n\n00:02:33.030 --> 00:02:36.500\nthat give researchers the evidence\nto make that choice.\n\n00:02:36.700 --> 00:02:40.360\nFor me, that’s the promise\nof working alongside AI.\n\n00:02:40.600 --> 00:02:44.690\nWe get to spend more time on\nthe part of science I love most.\n\n00:02:44.940 --> 00:02:48.120\nFiguring out what to ask next.\n\n", "pt-BR": "WEBVTT\n\n00:00:00.800 --> 00:00:04.300\nImagine que você acompanha a corrente\nde uma célula eletroquímica.\n\n00:00:04.420 --> 00:00:06.360\nPor horas, ela se mantém estável.\n\n00:00:06.400 --> 00:00:08.610\nEntão, de repente, ela cai.\n\n00:00:08.800 --> 00:00:11.020\nAlgo mudou dentro da célula?\n\n00:00:11.120 --> 00:00:13.730\nOu o problema está na forma de medir?\n\n00:00:14.000 --> 00:00:16.980\nComo você decidiria\no que verificar primeiro?\n\n00:00:18.090 --> 00:00:22.590\nÉ esse tipo de pergunta que orienta\nminha pesquisa em IA para a ciência.\n\n00:00:22.800 --> 00:00:26.650\nEstudo como a inteligência artificial\npode ajudar os químicos\n\n00:00:26.770 --> 00:00:29.510\na interpretar resultados inesperados.\n\n00:00:29.720 --> 00:00:33.880\nInteressa-me especialmente o momento\nem que uma observação inesperada\n\n00:00:33.980 --> 00:00:36.520\nse torna uma hipótese que podemos testar.\n\n00:00:37.000 --> 00:00:40.900\nUm dos meus pontos de partida\nsão os próprios instrumentos.\n\n00:00:41.220 --> 00:00:45.480\nVeja o BioNarra Live, um protótipo\npara sistemas bioeletroquímicos.\n\n00:00:45.570 --> 00:00:48.490\nInvestigo como conectar\nmedições em tempo real\n\n00:00:48.540 --> 00:00:51.240\na resultados publicados\nna literatura científica,\n\n00:00:51.400 --> 00:00:53.770\nenquanto o experimento está em curso.\n\n00:00:54.210 --> 00:00:58.010\nSuponha que o pH diminua\npouco antes da queda de corrente.\n\n00:00:58.180 --> 00:01:01.340\nUm modelo de IA poderia buscar,\nem experimentos anteriores,\n\n00:01:01.450 --> 00:01:03.620\na mesma sequência de eventos.\n\n00:01:03.760 --> 00:01:06.800\nMas e nos casos em que o pH diminuiu\n\n00:01:06.910 --> 00:01:08.920\ne a corrente permaneceu estável?\n\n00:01:09.000 --> 00:01:13.520\nEssas exceções podem indicar\nquais condições realmente importam.\n\n00:01:14.060 --> 00:01:17.540\nÉ isso que me fascina na IA\naplicada à descoberta científica.\n\n00:01:17.590 --> 00:01:19.590\nUm padrão nos dá uma pista.\n\n00:01:19.730 --> 00:01:23.430\nUma exceção nos dá um motivo\npara investigar mais a fundo.\n\n00:01:23.600 --> 00:01:26.000\nPodemos perguntar se essa relação\n\n00:01:26.050 --> 00:01:28.460\ndepende do material do eletrodo\n\n00:01:28.550 --> 00:01:31.260\ne planejar um experimento para descobrir.\n\n00:01:31.670 --> 00:01:33.200\nHá um desafio semelhante\n\n00:01:33.280 --> 00:01:36.340\nna linguagem de um artigo científico.\n\n00:01:36.510 --> 00:01:38.270\nImagine que os autores escrevam\n\n00:01:38.400 --> 00:01:41.990\n“Não encontramos evidência\nde um efeito nestas amostras.”\n\n00:01:42.060 --> 00:01:45.170\nAgora imagine que um assistente de IA\nresuma a frase assim.\n\n00:01:45.400 --> 00:01:46.980\n“Não há efeito.”\n\n00:01:47.100 --> 00:01:51.230\nA omissão de poucas palavras\nmudou o sentido da afirmação científica.\n\n00:01:51.540 --> 00:01:54.020\nNo meu projeto MURUCUTU,\n\n00:01:54.100 --> 00:01:56.490\nestudo esse problema na química forense.\n\n00:01:56.560 --> 00:01:59.090\nSerá que um assistente virtual de pesquisa\n\n00:01:59.120 --> 00:02:02.130\nconsegue rastrear a resposta\naté o trecho original?\n\n00:02:02.320 --> 00:02:05.900\nE, ao fazer isso, consegue preservar\na incerteza expressa no texto\n\n00:02:06.000 --> 00:02:09.080\ne indicar a quais amostras\no resultado se aplica?\n\n00:02:09.560 --> 00:02:13.510\nVoltemos àquela queda repentina\nda corrente.\n\n00:02:13.650 --> 00:02:16.820\nEu gostaria que um assistente\nmostrasse experimentos comparáveis,\n\n00:02:17.030 --> 00:02:18.640\napontasse as divergências\n\n00:02:18.800 --> 00:02:22.560\ne indicasse o que as evidências\ndisponíveis não conseguem explicar.\n\n00:02:22.930 --> 00:02:25.810\nIsso nos leva a uma pergunta\nmais precisa.\n\n00:02:25.980 --> 00:02:29.350\nQual medição nos ajudaria\na distinguir as possíveis explicações?\n\n00:02:29.810 --> 00:02:32.860\nMeu objetivo é desenvolver\nsistemas químicos inteligentes\n\n00:02:33.030 --> 00:02:36.500\nque ofereçam aos pesquisadores\nevidências para fazer essa escolha.\n\n00:02:36.700 --> 00:02:40.360\nPara mim, essa é a promessa\nde trabalhar em parceria com a IA.\n\n00:02:40.600 --> 00:02:44.690\nPodemos dedicar mais tempo\nà parte da ciência que mais me fascina.\n\n00:02:44.940 --> 00:02:48.120\nDescobrir qual será a próxima pergunta.\n\n"};
+ if(location.protocol==='file:'){
+   document.querySelectorAll('track').forEach(track=>{track.src=URL.createObjectURL(new Blob([localTracks[track.srclang]],{type:'text/vtt'}))});
+ }
+ if(typeof film.showModal!=='function'){read.hidden=true;return}
+ const lock=()=>document.body.classList.toggle('active',!!document.querySelector('dialog[open]'));
+ read.addEventListener('click',()=>{transcript.showModal();lock()});
+ document.querySelectorAll('dialog').forEach(box=>{
+   box.querySelector('[data-close]').onclick=()=>box.close();
+   box.addEventListener('click',e=>{if(e.target===box)box.close()});
+   box.addEventListener('close',()=>{if(box===film)video.pause();lock()});
+ });
+ const languages=Array.from(document.querySelectorAll('.lang button'));
+ languages.forEach(btn=>btn.onclick=()=>{
+   languages.forEach(other=>other.setAttribute('aria-pressed',String(other===btn)));
+   transcript.querySelectorAll('article').forEach(el=>el.hidden=(el.lang!==btn.lang));
+   transcript.scrollTop=0;
+ });
+ let requestedTime=null;
+ document.querySelector('.original').addEventListener('click',()=>video.pause());
+ const seek=()=>{if(requestedTime!==null&&video.readyState>=1){video.currentTime=requestedTime;requestedTime=null}};
+ video.addEventListener('loadedmetadata',seek);
+ video.addEventListener('error',()=>{document.querySelector('.original').textContent='Play MP4 ↗'});
+ document.querySelectorAll('[data-play]').forEach(a=>a.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+    event.preventDefault();
+    if(transcript.open)transcript.close();
+    film.showModal();lock();
+    requestedTime=a.dataset.play?Number(a.dataset.play):(video.ended?0:null);
+    seek();
+    const p=video.play();if(p)p.catch(()=>{});
+ }));
+})();
+</script>
+</body></html>

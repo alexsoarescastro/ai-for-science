@@ -1,0 +1,188 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:04.300
+Imagine you’re watching the current
+in an electrochemical cell.
+
+00:00:04.420 --> 00:00:06.360
+For hours, it’s steady.
+
+00:00:06.400 --> 00:00:08.610
+Then, all of a sudden, it drops.
+
+00:00:08.800 --> 00:00:11.020
+Did something change inside the cell?
+
+00:00:11.120 --> 00:00:13.730
+Or is it the way we’re measuring it?
+
+00:00:14.000 --> 00:00:16.980
+How would you decide
+what to check first?
+
+00:00:18.090 --> 00:00:22.590
+That’s the kind of question that drives
+my research in AI for science.
+
+00:00:22.800 --> 00:00:26.650
+I study how artificial intelligence
+can help chemists
+
+00:00:26.770 --> 00:00:29.510
+make sense of unexpected results.
+
+00:00:29.720 --> 00:00:33.880
+I’m especially interested in that moment
+when a surprising observation
+
+00:00:33.980 --> 00:00:36.520
+turns into a hypothesis we can test.
+
+00:00:37.000 --> 00:00:40.900
+One place I start
+is with the instruments themselves.
+
+00:00:41.220 --> 00:00:45.480
+Take BioNarra Live, a prototype
+for bioelectrochemical systems.
+
+00:00:45.570 --> 00:00:48.490
+I’m exploring how to connect
+real-time measurements
+
+00:00:48.540 --> 00:00:51.240
+with findings
+from the scientific literature,
+
+00:00:51.400 --> 00:00:53.770
+while the experiment is still running.
+
+00:00:54.210 --> 00:00:58.010
+Suppose the pH falls
+just before the current drops.
+
+00:00:58.180 --> 00:01:01.340
+An AI model could search
+earlier experiments
+
+00:01:01.450 --> 00:01:03.620
+for the same sequence of events.
+
+00:01:03.760 --> 00:01:06.800
+But what about the times the pH fell
+
+00:01:06.910 --> 00:01:08.920
+and the current stayed steady?
+
+00:01:09.000 --> 00:01:13.520
+Those exceptions might tell us
+which conditions really matter.
+
+00:01:14.060 --> 00:01:17.540
+That’s what excites me
+about AI for discovery.
+
+00:01:17.590 --> 00:01:19.590
+A pattern gives us a lead.
+
+00:01:19.730 --> 00:01:23.430
+An exception gives us a reason
+to look more closely.
+
+00:01:23.600 --> 00:01:26.000
+We might ask whether the relationship
+
+00:01:26.050 --> 00:01:28.460
+depends on the electrode material,
+
+00:01:28.550 --> 00:01:31.260
+and design an experiment to find out.
+
+00:01:31.670 --> 00:01:33.200
+There’s a similar challenge
+
+00:01:33.280 --> 00:01:36.340
+hidden in the language
+of a scientific paper.
+
+00:01:36.510 --> 00:01:38.270
+Imagine the authors write,
+
+00:01:38.400 --> 00:01:41.990
+“We found no evidence of an effect
+in these samples.”
+
+00:01:42.060 --> 00:01:45.170
+Now imagine an AI assistant
+summarizes that as,
+
+00:01:45.400 --> 00:01:46.980
+“There is no effect.”
+
+00:01:47.100 --> 00:01:51.230
+A few missing words
+have changed the scientific claim.
+
+00:01:51.540 --> 00:01:54.020
+In my project MURUCUTU,
+
+00:01:54.100 --> 00:01:56.490
+I study this problem in forensic chemistry.
+
+00:01:56.560 --> 00:01:59.090
+Can a virtual research assistant
+
+00:01:59.120 --> 00:02:02.130
+trace its answer back
+to the original passage?
+
+00:02:02.320 --> 00:02:05.900
+And when it does, can it preserve
+the uncertainty in the text,
+
+00:02:06.000 --> 00:02:09.080
+and make clear which samples
+the finding applies to?
+
+00:02:09.560 --> 00:02:13.510
+So let’s go back to that
+sudden drop in current.
+
+00:02:13.650 --> 00:02:16.820
+I’d want an assistant to show me
+comparable experiments,
+
+00:02:17.030 --> 00:02:18.640
+point out where they disagree,
+
+00:02:18.800 --> 00:02:22.560
+and tell me what the available
+evidence can’t explain.
+
+00:02:22.930 --> 00:02:25.810
+That leaves us
+with a much sharper question.
+
+00:02:25.980 --> 00:02:29.350
+What measurement would help us
+tell the explanations apart?
+
+00:02:29.810 --> 00:02:32.860
+My goal is to build
+intelligent chemical systems
+
+00:02:33.030 --> 00:02:36.500
+that give researchers the evidence
+to make that choice.
+
+00:02:36.700 --> 00:02:40.360
+For me, that’s the promise
+of working alongside AI.
+
+00:02:40.600 --> 00:02:44.690
+We get to spend more time on
+the part of science I love most.
+
+00:02:44.940 --> 00:02:48.120
+Figuring out what to ask next.
+
